@@ -1,6 +1,6 @@
 $TTL    604800
 @       IN      SOA     dns.enrique.test. root.enrique.test. (
-                        2026112901      ; Serial
+                        2026112904      ; Serial
                         604800          ; Refresh
                         86400           ; Retry
                         2419200         ; Expire
@@ -10,3 +10,4 @@ $TTL    604800
 dns     IN      A       192.168.57.5
 negocio IN      A       192.168.57.7
 www     IN      CNAME   negocio
+ftp     IN      CNAME   negocio
