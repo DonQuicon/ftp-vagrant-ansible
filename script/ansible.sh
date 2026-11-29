@@ -34,8 +34,8 @@ chown vagrant:vagrant ./inventory.yml
 cp -vf /vagrant/requirements.yml .
 chown vagrant:vagrant ./inventory.yml
 
-# cp -vrf /vagrant/dns .
-# chown -R vagrant:vagrant ./dns
+cp -vrf /vagrant/dns .
+chown -R vagrant:vagrant ./dns
 
 # cp -vrf /vagrant/web .
 # chown -R vagrant:vagrant ./web
@@ -51,6 +51,6 @@ chown vagrant:vagrant ./inventory.yml
 ansible-galaxy collection install -r requirements.yml
 
 # Provisionar con Ansible
-# ansible-playbook dns/dns.yml
+ansible-playbook dns/dns.yml
 # ansible-playbook web/web.yml
 # ansible-playbook ftp/ftp.yml --vault-password-file ./.vault_pass.txt
