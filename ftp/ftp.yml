@@ -2,6 +2,8 @@
 - name: Provisionar servidor FTP con vsftpd
   hosts: negocio
   become: true
+  vars_files:
+    - vault.yml
 
   tasks:
     - name: Instalar el servidor FTP vsftpd
@@ -9,6 +11,19 @@
         name: vsftpd
         state: present
         update_cache: true
+
+    - name: Crear los usuarios locales juan y ana
+      ansible.builtin.user:
+        name: "{{ item.nombre }}"
+        password: "{{ item.clave | password_hash('sha512') }}"
+        groups: www-data
+        append: true
+        shell: /bin/bash
+        create_home: true
+        state: present
+      loop:
+        - { nombre: "juan", clave: "{{ pass_juan }}" }
+        - { nombre: "ana", clave: "{{ pass_ana }}" }
 
     - name: Copiar fichero de configuración vsftpd.conf
       ansible.builtin.copy:
