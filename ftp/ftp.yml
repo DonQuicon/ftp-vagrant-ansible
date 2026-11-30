@@ -6,11 +6,30 @@
     - vault.yml
 
   tasks:
-    - name: Instalar el servidor FTP vsftpd
+    - name: Instalar el servidor FTP vsftpd y OpenSSL
       ansible.builtin.apt:
-        name: vsftpd
+        name:
+          - vsftpd
+          - openssl
         state: present
         update_cache: true
+
+    - name: Generar certificado SSL autofirmado para vsftpd
+      ansible.builtin.command: >
+        openssl req -x509 -nodes -days 365 -newkey rsa:2048
+        -keyout /etc/ssl/private/vsftpd.pem
+        -out /etc/ssl/private/vsftpd.pem
+        -subj "/C=ES/ST=Granada/L=Granada/O=Enrique/CN=ftp.enrique.test"
+      args:
+        creates: /etc/ssl/private/vsftpd.pem
+      notify: Reiniciar vsftpd
+
+    - name: Asegurar permisos seguros del certificado vsftpd.pem
+      ansible.builtin.file:
+        path: /etc/ssl/private/vsftpd.pem
+        owner: root
+        group: root
+        mode: "0600"
 
     - name: Crear los usuarios locales juan y ana
       ansible.builtin.user:
