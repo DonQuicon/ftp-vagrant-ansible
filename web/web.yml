@@ -10,8 +10,31 @@
         state: present
         update_cache: true
 
+    - name: Configurar permisos de /var/www/html para el grupo www-data
+      ansible.builtin.file:
+        path: /var/www/html
+        state: directory
+        owner: root
+        group: www-data
+        mode: "0775"
+
+    - name: Copiar página de inicio personalizada
+      ansible.builtin.copy:
+        src: files/index.html
+        dest: /var/www/html/index.html
+        owner: root
+        group: www-data
+        mode: "0664"
+      notify: Reiniciar apache2
+
     - name: Asegurar que el servicio apache2 está iniciado y habilitado
       ansible.builtin.service:
         name: apache2
         state: started
         enabled: true
+
+  handlers:
+    - name: Reiniciar apache2
+      ansible.builtin.service:
+        name: apache2
+        state: restarted
