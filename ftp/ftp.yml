@@ -16,14 +16,22 @@
       ansible.builtin.user:
         name: "{{ item.nombre }}"
         password: "{{ item.clave | password_hash('sha512') }}"
-        groups: www-data
-        append: true
+        groups: "{{ item.grupos }}"
+        append: false
         shell: /bin/bash
         create_home: true
         state: present
       loop:
-        - { nombre: "juan", clave: "{{ pass_juan }}" }
-        - { nombre: "ana", clave: "{{ pass_ana }}" }
+        - { nombre: "juan", clave: "{{ pass_juan }}", grupos: "" }
+        - { nombre: "ana", clave: "{{ pass_ana }}", grupos: "www-data" }
+
+    - name: Asegurar permisos de escritura para www-data en /var/www/html
+      ansible.builtin.file:
+        path: /var/www/html
+        owner: root
+        group: www-data
+        mode: "2775"
+        state: directory
 
     - name: Copiar fichero de configuración vsftpd.conf
       ansible.builtin.copy:
