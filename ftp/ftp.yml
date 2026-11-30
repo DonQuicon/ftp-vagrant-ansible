@@ -1,0 +1,17 @@
+---
+- name: Provisionar servidor FTP con vsftpd
+  hosts: negocio
+  become: true
+
+  tasks:
+    - name: Instalar el servidor FTP vsftpd
+      ansible.builtin.apt:
+        name: vsftpd
+        state: present
+        update_cache: true
+
+    - name: Asegurar que el servicio vsftpd está iniciado y habilitado
+      ansible.builtin.service:
+        name: vsftpd
+        state: started
+        enabled: true
