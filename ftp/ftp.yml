@@ -10,8 +10,23 @@
         state: present
         update_cache: true
 
+    - name: Copiar fichero de configuración vsftpd.conf
+      ansible.builtin.copy:
+        src: files/vsftpd.conf
+        dest: /etc/vsftpd.conf
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Reiniciar vsftpd
+
     - name: Asegurar que el servicio vsftpd está iniciado y habilitado
       ansible.builtin.service:
         name: vsftpd
         state: started
         enabled: true
+
+  handlers:
+    - name: Reiniciar vsftpd
+      ansible.builtin.service:
+        name: vsftpd
+        state: restarted
