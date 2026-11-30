@@ -6,7 +6,7 @@ set -xeu
 
 # Instalar ansible
 apt-get update
-apt-get install -y ansible ansible-lint whois
+apt-get install -y ansible ansible-lint whois curl
 
 #
 # Copia clave privada de Vagrant para conectarse a las MVs
